@@ -36,13 +36,29 @@ export function RiseOne({
         </div>
       </div>
 
-      <div className="relative z-10 flex h-full items-center justify-center px-6">
-        <h1
-          className="reveal max-w-[34rem] text-center text-[18px] font-normal leading-[1.65] text-ink"
-          style={{ animationDelay: "900ms", animationDuration: "1.2s" }}
-        >
-          {statement}
-        </h1>
+      {/* No z-index here: a stacking context would isolate the blend modes from the canvas. */}
+      <div className="relative flex h-full items-center justify-center px-6">
+        {/*
+         * Black-and-white inversion: white glyphs blended with `difference`
+         * invert whatever the gradient shows beneath them; an identical
+         * `saturation` layer on top strips the colour, leaving a high-contrast
+         * desaturated read on light and dark regions alike.
+         */}
+        <div className="relative max-w-[34rem]">
+          <h1
+            className="reveal text-center font-denim text-[18px] font-light leading-[1.65] text-white mix-blend-difference"
+            style={{ animationDelay: "900ms", animationDuration: "1.2s" }}
+          >
+            {statement}
+          </h1>
+          <h1
+            aria-hidden="true"
+            className="reveal pointer-events-none absolute inset-0 select-none text-center font-denim text-[18px] font-light leading-[1.65] text-white mix-blend-saturation"
+            style={{ animationDelay: "900ms", animationDuration: "1.2s" }}
+          >
+            {statement}
+          </h1>
+        </div>
       </div>
     </section>
   );

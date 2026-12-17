@@ -30,14 +30,21 @@ const inter = Inter({
   display: "swap",
 });
 
+const denim = localFont({
+  src: "../../public/fonts/DenimINK-Light.otf",
+  variable: "--font-denim",
+  display: "swap",
+  weight: "300",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://userise.co"),
   title: {
-    default: "RISE — Growth adventure studio",
+    default: "RISE — Growth venture studio",
     template: "%s — Rise",
   },
   description:
-    "RISE is a growth adventure studio working towards human health, wealth, and connection.",
+    "RISE is a growth venture studio working towards human health, wealth, and connection.",
   keywords: [
     "Rise",
     "product design",
@@ -48,9 +55,9 @@ export const metadata: Metadata = {
     "design subscription",
   ],
   openGraph: {
-    title: "RISE — Growth adventure studio",
+    title: "RISE — Growth venture studio",
     description:
-      "RISE is a growth adventure studio working towards human health, wealth, and connection.",
+      "RISE is a growth venture studio working towards human health, wealth, and connection.",
     type: "website",
     locale: "en_US",
     siteName: "Rise",
@@ -65,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${eiko.variable} ${diatypeItalic.variable} ${inter.variable} h-full antialiased`}
+      className={`${eiko.variable} ${diatypeItalic.variable} ${inter.variable} ${denim.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-page text-ink font-sans">
         {children}
