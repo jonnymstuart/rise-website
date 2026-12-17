@@ -133,3 +133,37 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* One-pager: gradient rises into place on load, then keeps drifting upward slowly */
+@keyframes rise-in {
+  from {
+    transform: translateY(4.5%) scale(1.05);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rise-in {
+  animation: rise-in 2.6s var(--ease-rise) both;
+}
+
+@keyframes rise-drift {
+  from {
+    transform: translateY(2.2%);
+  }
+  to {
+    transform: translateY(-2.2%);
+  }
+}
+
+.rise-drift {
+  animation: rise-drift 80s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .rise-drift {
+    animation: none !important;
+  }
+}

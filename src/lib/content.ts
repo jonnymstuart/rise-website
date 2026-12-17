@@ -436,3 +436,8 @@ export const caseStudies: CaseStudy[] = [
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug);
 }
+
+export const one = {
+  statement:
+    "RISE is a growth adventure studio working towards human health, wealth, and connection.",
+};

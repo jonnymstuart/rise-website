@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SiteNav } from "@/components/layout/SiteNav";
-import { SiteFooter } from "@/components/layout/SiteFooter";
 
 /**
  * Type system:
@@ -35,11 +33,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://userise.co"),
   title: {
-    default: "Rise — Make it unreal",
+    default: "RISE — Growth adventure studio",
     template: "%s — Rise",
   },
   description:
-    "Rise is a team of technical and design specialists HQ'd in sunny Lisbon. We build intelligently to rise you beyond the ordinary — design, development, AI & agents, growth & GEO.",
+    "RISE is a growth adventure studio working towards human health, wealth, and connection.",
   keywords: [
     "Rise",
     "product design",
@@ -50,9 +48,9 @@ export const metadata: Metadata = {
     "design subscription",
   ],
   openGraph: {
-    title: "Rise — Make it unreal",
+    title: "RISE — Growth adventure studio",
     description:
-      "Clearer thinking, sharper execution, real impact. Your AI-fueled design, development & growth subscription.",
+      "RISE is a growth adventure studio working towards human health, wealth, and connection.",
     type: "website",
     locale: "en_US",
     siteName: "Rise",
@@ -70,9 +68,7 @@ export default function RootLayout({
       className={`${eiko.variable} ${diatypeItalic.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-page text-ink font-sans">
-        <SiteNav />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

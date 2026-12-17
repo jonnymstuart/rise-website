@@ -1,23 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { GrainGradient, MeshGradient } from "@paper-design/shaders-react";
 import { Container } from "@/components/ui/Container";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import Aurora from "./Aurora";
-
-/** Respect prefers-reduced-motion for the Paper shaders (Aurora handles it internally). */
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(media.matches);
-    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
-  return reduced;
-}
 
 const PANELS = [
   { id: "grain", index: "01", name: "Grain Gradient", credit: "Paper Shaders" },
