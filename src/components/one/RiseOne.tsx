@@ -5,10 +5,10 @@ import { MeshGradient } from "@paper-design/shaders-react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 export const PALETTES = {
-  /** Saturated vermilion against warm pastels — no dark spot */
-  ember: ["#ebe5e1", "#f6d3c0", "#ff4d21", "#ff4d21", "#ff9e78"],
-  /** Electric blue against cool pastels */
-  electric: ["#ebe5e1", "#cfd8ff", "#2b4bff", "#8fa5ff"],
+  /** Warm pastels, saturated vermilion, deep ink spot */
+  ember: ["#ebe5e1", "#f6d3c0", "#ff4d21", "#220b39"],
+  /** Cool pastels, electric blue, near-black spot */
+  electric: ["#ebe5e1", "#cfd8ff", "#2b4bff", "#16131a"],
 } as const;
 
 /** Composition bias: pushes the saturated mass off-centre. */
@@ -65,11 +65,11 @@ function usePointerField(reduced: boolean) {
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const follow = 1 - Math.exp(-dt * 3.5);
-      cur.ox += (BASE.ox + pt.tx * 0.12 - cur.ox) * follow;
-      cur.oy += (BASE.oy - pt.ty * 0.12 - cur.oy) * follow;
+      const follow = 1 - Math.exp(-dt * 2.5);
+      cur.ox += (BASE.ox + pt.tx * 0.03 - cur.ox) * follow;
+      cur.oy += (BASE.oy - pt.ty * 0.03 - cur.oy) * follow;
       pt.vel *= Math.exp(-dt * 1.8);
-      cur.swirl += (BASE.swirl + pt.vel * 0.45 - cur.swirl) * (1 - Math.exp(-dt * 2.5));
+      cur.swirl += (BASE.swirl + pt.vel * 0.35 - cur.swirl) * (1 - Math.exp(-dt * 2.5));
       setDyn((prev) =>
         Math.abs(prev.ox - cur.ox) + Math.abs(prev.oy - cur.oy) + Math.abs(prev.swirl - cur.swirl) > 0.0008
           ? { ox: cur.ox, oy: cur.oy, swirl: cur.swirl }
