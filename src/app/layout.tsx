@@ -7,7 +7,8 @@ import "./globals.css";
  * Type system:
  *  - PP Eiko (Regular only) -> display serif (headlines, logo, quotes)
  *  - ABC Diatype Italic (trial) -> italic accents inside display copy
- *  - Inter -> body/UI grotesque until an upright ABC Diatype cut is licensed
+ *  - ABC Diatype Variable (trial, wght 200-1000) -> one-pager statement
+ *  - Inter -> body/UI grotesque until the full upright family is licensed
  */
 const eiko = localFont({
   src: "../../public/fonts/PPEiko-Regular.otf",
@@ -30,11 +31,11 @@ const inter = Inter({
   display: "swap",
 });
 
-const denim = localFont({
-  src: "../../public/fonts/DenimINK-Light.otf",
-  variable: "--font-denim",
+const diatype = localFont({
+  src: "../../public/fonts/ABCDiatypeVariable-Trial.ttf",
+  variable: "--font-diatype",
   display: "swap",
-  weight: "300",
+  weight: "200 1000",
 });
 
 export const metadata: Metadata = {
@@ -72,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${eiko.variable} ${diatypeItalic.variable} ${inter.variable} ${denim.variable} h-full antialiased`}
+      className={`${eiko.variable} ${diatypeItalic.variable} ${inter.variable} ${diatype.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-page text-ink font-sans">
         {children}

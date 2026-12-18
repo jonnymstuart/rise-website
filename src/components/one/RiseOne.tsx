@@ -14,7 +14,7 @@ export const PALETTES = {
 /** Composition bias: pushes the saturated mass off-centre. */
 const BASE = { ox: 0.15, oy: -0.1, swirl: 0.5, scale: 1.05 };
 
-const TEXT_CLASSES = "text-center font-denim text-[18px] font-light leading-[1.65]";
+const TEXT_CLASSES = "text-center font-diatype text-[18px] font-medium leading-[1.65]";
 const REVEAL_STYLE = { animationDelay: "900ms", animationDuration: "1.2s" };
 
 /*
