@@ -39,7 +39,7 @@ const diatype = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://userise.co"),
+  metadataBase: new URL("https://explode.studio"),
   title: {
     default: "RISE — Growth venture studio",
     template: "%s — Rise",
