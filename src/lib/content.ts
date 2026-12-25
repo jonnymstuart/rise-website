@@ -439,9 +439,9 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
 
 export const one = {
   statement:
-    "RISE is a growth venture studio working towards human health, wealth, and connection.",
+    "EXPLODE Studio is a growth venture studio working towards human health, wealth, and connection.",
   lines: [
-    "RISE is a growth venture studio working towards",
+    "EXPLODE Studio is a growth venture studio working towards",
     "human health, wealth, and connection.",
   ],
 };
