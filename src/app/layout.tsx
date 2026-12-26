@@ -56,12 +56,12 @@ export const metadata: Metadata = {
     "design subscription",
   ],
   openGraph: {
-    title: "RISE — Growth venture studio",
+    title: "EXPLODE Studio — Growth venture studio",
     description:
-      "RISE is a growth venture studio working towards human health, wealth, and connection.",
+      "EXPLODE Studio is a growth venture studio working towards human health, wealth, and connection.",
     type: "website",
     locale: "en_US",
-    siteName: "Rise",
+    siteName: "Explode Studio",
   },
 };
 
