@@ -41,11 +41,11 @@ const diatype = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://explode.studio"),
   title: {
-    default: "EXPLODE Studio — Growth venture studio",
+    default: "Explode Studio — Growth venture studio",
     template: "%s — Explode Studio",
   },
   description:
-    "EXPLODE Studio is a growth venture studio working towards human health, wealth, and connection.",
+    "Explode Studio is a growth venture studio working towards human health, wealth, and connection.",
   keywords: [
     "Explode Studio",
     "product design",
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
     "design subscription",
   ],
   openGraph: {
-    title: "EXPLODE Studio — Growth venture studio",
+    title: "Explode Studio — Growth venture studio",
     description:
-      "EXPLODE Studio is a growth venture studio working towards human health, wealth, and connection.",
+      "Explode Studio is a growth venture studio working towards human health, wealth, and connection.",
     type: "website",
     locale: "en_US",
     siteName: "Explode Studio",
